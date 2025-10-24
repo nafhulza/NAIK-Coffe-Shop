@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Method</title>
+
+    <!-- Custom fonts for this template -->
+    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+
+    <!-- Custom styles for this template -->
+    <link href="custom/CSS/payment.css" rel="stylesheet">
+</head>
+
+    <style>
+        body {
+            font-family: 'Arial', Courier, monospace;
+            margin: 0;
+            padding: 0;
+            background: url(../img/background.png), hsl(12, 32%, 22%);
+            background-size: cover, 30%, 30%, 30%;
+            color: #3d3d3d;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            border: 1px solid #d3cbbd;
+            text-align: center;
+        }
+
+        h1 {
+            text-align: center;
+            color: #6b4226;
+            font-family: 'Georgia', serif;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            color: #6b4226;
+            display: block;
+            margin-top: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #d0c9c0;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f7f1e3;
+            color: #6b4226;
+            font-weight: bold;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 8px;
+            font-size: 14px;
+            border: 1px solid #d3cbbd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .qris {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .qris img {
+            width: 250px;
+            height: auto;
+            border: 4px solid #b08968;
+            border-radius: 12px;
+            background-color: #fff;
+            padding: 8px;
+        }
+
+        .qris p {
+            color: #6b4226;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 10px 20px;
+            font-size: 16px;
+            color: #fff;
+            background-color: #b08968;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            text-transform: uppercase;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background-color: #8f5c3e;
+        }
+
+        #output {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #fffbe6;
+            border: 1px solid #ffd479;
+            border-radius: 8px;
+            color: #6b4226;
+            font-size: 14px;
+        }
+
+        #paymentSummary {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #fffbe6;
+            border: 1px solid #ffd479;
+            border-radius: 8px;
+            color: #6b4226;
+            font-size: 16px;
+        }
+
+        #paymentSummary table {
+            width: 100%;
+            margin-top: 10px;
+            border-collapse: collapse;
+        }
+
+        #paymentSummary th, #paymentSummary td {
+            border: 1px solid #d0c9c0;
+            padding: 8px;
+            text-align: left;
+        }
+
+        #paymentSummary th {
+            background-color: #f7f1e3;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+
+<body id="page-top">
+        <!-- Page Wrapper -->
+        <div id="wrapper">
+
+        <!-- Sidebar -->
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+
+            <!-- Sidebar - Brand -->
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index.html">
+                <div class="sidebar-brand-icon rotate-n-15">
+                    <i class="fas fa-coffee"></i>
+                </div>
+                <div class="sidebar-brand-text mx-3">Coffee Shop</div>
+            </a>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider my-0">
+
+            <!-- Nav Item - Dashboard -->
+            <li class="nav-item">
+                <a class="nav-link" href="index.html">
+                    <i class="fas fa-fw fa-tachometer-alt"></i>
+                    <span>Dashboard</span></a>
+            </li>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider">
+
+            <!-- Nav Item - Menu -->
+            <li class="nav-item">
+                <a class="nav-link" href="tables.html">
+                    <i class="fas fa-fw fa-utensils"></i>
+                    <span>Menu</span></a>
+            </li>
+                
+            <!-- Nav Item - Payment -->
+            <li class="nav-item">
+                <a class="nav-link" href="payment.html">
+                    <i class="bi bi-wallet"></i>
+                    <span>Payment</span></a>
+                </li>
+
+           <!-- Divider -->
+           <hr class="sidebar-divider">
+
+            <!-- Nav Item - Logout -->
+            <li class="nav-item">
+                <a class="nav-link" href="login.html">
+                    <i class="fas fa-fw fa-sign-out-alt"></i>
+                    <span>Logout</span></a>
+            </li>
+
+           <!-- Divider -->
+           <hr class="sidebar-divider">
+
+        </ul>
+        <!-- End of Sidebar -->
+
+    <!-- Begin Page Content -->
+    <div class="container">
+
+        <!-- Page Heading -->
+        <h1>Payment</h1>
+        <form id="paymentForm">
+            <div class="form-group">
+                <label for="orderDetails">Pesanan Anda</label>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Pilih Menu</th>
+                            <th>Jumlah</th>
+                            <th>Harga</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <select onchange="updatePrice(this)">
+                                    <option value="">Minuman</option>
+                                    <option value="25000">Hot Capuccino</option>
+                                    <option value="28000">Iced Capuccino</option>
+                                    <option value="18000">Espresso</option>
+                                    <option value="28000">Hot Latte</option>
+                                    <option value="30000">Iced Latte</option>
+                                    <option value="30000">Hot Mocha</option>
+                                    <option value="33000">Iced Mocha</option>
+                                    <option value="23000">Hot Macchiato</option>
+                                    <option value="28000">Iced Macchiato</option>
+                                    <option value="28000">Hot Flat White</option>
+                                    <option value="30000">Iced Flat White</option>
+                                    <option value="32000">Affogato</option>
+                                    <option value="28000">Cold Brew</option>
+                                    <option value="30000">Iced Latte</option>
+                                    <option value="30000">Hot Caramel Macchiato</option>
+                                    <option value="32000">Iced Caramel Macchiato</option>
+                                    <option value="30000">Hot Vanilla Coffee</option>
+                                    <option value="32000">Iced Vanilla Coffee</option>
+                                    <option value="40000">Hot Irish Coffee</option>
+                                    <option value="42000">Iced Irish Coffee</option>
+                                    <option value="35000">Hot Matcha Latte</option>
+                                    <option value="38000">Iced Matcha Latte</option>
+                                    <option value="33000">Hot Hazelnut Latte</option>
+                                    <option value="35000">Iced Hazelnut Latte</option>
+                                    <option value="33000">Chai Latte</option>
+                                    <option value="37000">Hot Green Tea Frappe</option>
+                                    <option value="40000">Iced Green Tea Frappe</option>
+                                    <option value="45000">Caramel Frappe</option>
+                                    <option value="20000">Hot Lemon Tea</option>
+                                    <option value="22000">Iced Lemon Tea</option>
+                                    <option value="30000">Hot Chocolate</option>
+                                    <option value="32000">Iced Chocolate</option>
+                                    <option value="25000">Hot Thai Tea</option>
+                                    <option value="27000">Iced Thai Tea</option>
+                                    <option value="25000">Hot Brown Sugar Coffee</option>
+                                    <option value="27000">Iced Brown Sugar Coffee</option>
+                                </select>
+                            </td>
+                            <td><input type="number" placeholder="Jumlah" onchange="calculatePrice(this)"></td>
+                            <td><input type="text" placeholder="Harga" readonly></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <select onchange="updatePrice(this)">
+                                    <option value="">Minuman</option>
+                                    <option value="25000">Hot Capuccino</option>
+                                    <option value="28000">Iced Capuccino</option>
+                                    <option value="18000">Espresso</option>
+                                    <option value="28000">Hot Latte</option>
+                                    <option value="30000">Iced Latte</option>
+                                    <option value="30000">Hot Mocha</option>
+                                    <option value="33000">Iced Mocha</option>
+                                    <option value="23000">Hot Macchiato</option>
+                                    <option value="28000">Iced Macchiato</option>
+                                    <option value="28000">Hot Flat White</option>
+                                    <option value="30000">Iced Flat White</option>
+                                    <option value="32000">Affogato</option>
+                                    <option value="28000">Cold Brew</option>
+                                    <option value="30000">Iced Latte</option>
+                                    <option value="30000">Hot Caramel Macchiato</option>
+                                    <option value="32000">Iced Caramel Macchiato</option>
+                                    <option value="30000">Hot Vanilla Coffee</option>
+                                    <option value="32000">Iced Vanilla Coffee</option>
+                                    <option value="40000">Hot Irish Coffee</option>
+                                    <option value="42000">Iced Irish Coffee</option>
+                                    <option value="35000">Hot Matcha Latte</option>
+                                    <option value="38000">Iced Matcha Latte</option>
+                                    <option value="33000">Hot Hazelnut Latte</option>
+                                    <option value="35000">Iced Hazelnut Latte</option>
+                                    <option value="33000">Chai Latte</option>
+                                    <option value="37000">Hot Green Tea Frappe</option>
+                                    <option value="40000">Iced Green Tea Frappe</option>
+                                    <option value="45000">Caramel Frappe</option>
+                                    <option value="20000">Hot Lemon Tea</option>
+                                    <option value="22000">Iced Lemon Tea</option>
+                                    <option value="30000">Hot Chocolate</option>
+                                    <option value="32000">Iced Chocolate</option>
+                                    <option value="25000">Hot Thai Tea</option>
+                                    <option value="27000">Iced Thai Tea</option>
+                                    <option value="25000">Hot Brown Sugar Coffee</option>
+                                    <option value="27000">Iced Brown Sugar Coffee</option>
+                                </select>
+                            </td>
+                            <td><input type="number" placeholder="Jumlah" onchange="calculatePrice(this)"></td>
+                            <td><input type="text" placeholder="Harga" readonly></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <select onchange="updatePrice(this)">
+                                    <option value="">Makanan</option>
+                                    <option value="18000">Croissant</option>
+                                    <option value="22000">Pain Au Chocolat</option>
+                                    <option value="25000">Danish Pastry</option>
+                                    <option value="28000">Almond Croissant</option>
+                                    <option value="25000">Cinnamon Roll</option>
+                                    <option value="20000">Scone</option>
+                                    <option value="27000">Apple Turnover</option>
+                                    <option value="30000">Éclair</option>
+                                    <option value="28000">Cheese Tart</option>
+                                    <option value="25000">Puff Pastry Sausage</option>
+                                </select>
+                            </td>
+                            <td><input type="number" placeholder="Jumlah" onchange="calculatePrice(this)"></td>
+                            <td><input type="text" placeholder="Harga" readonly></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <select onchange="updatePrice(this)">
+                                    <option value="">Makanan</option>
+                                    <option value="18000">Croissant</option>
+                                    <option value="22000">Pain Au Chocolat</option>
+                                    <option value="25000">Danish Pastry</option>
+                                    <option value="28000">Almond Croissant</option>
+                                    <option value="25000">Cinnamon Roll</option>
+                                    <option value="20000">Scone</option>
+                                    <option value="27000">Apple Turnover</option>
+                                    <option value="30000">Éclair</option>
+                                    <option value="28000">Cheese Tart</option>
+                                    <option value="25000">Puff Pastry Sausage</option>
+                                </select>
+                            </td>
+                            <td><input type="number" placeholder="Jumlah" onchange="calculatePrice(this)"></td>
+                            <td><input type="text" placeholder="Harga" readonly></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="qris">
+                <p>Scan QRIS untuk pembayaran:</p>
+                <img src="custom\img\qris_naik_coffee_shop.png" alt="QRIS Code">
+            </div>
+
+            <button type="button" class="btn" onclick="submitPayment()">Submit</button>
+        </form>
+
+        <div id="output"></div>
+
+        <div id="paymentSummary" style="display:none;">
+            <h3>Rincian Pembayaran:</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Menu</th>
+                        <th>Jumlah</th>
+                        <th>Harga</th>
+                    </tr>
+                </thead>
+                <tbody id="summaryTableBody">
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th colspan="2">Total</th>
+                        <th id="totalPrice"></th>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    
+
+        <script>
+            function updatePrice(selectElement) {
+                const price = selectElement.value;
+                const priceInput = selectElement.parentElement.nextElementSibling.nextElementSibling.firstElementChild;
+                const quantityInput = selectElement.parentElement.nextElementSibling.firstElementChild;
+
+                if (quantityInput.value) {
+                    priceInput.value = `Rp ${(price * quantityInput.value).toLocaleString()}`;
+                } else {
+                    priceInput.value = `Rp ${parseInt(price).toLocaleString()}`;
+                }
+            }
+
+            function calculatePrice(quantityInput) {
+                const quantity = quantityInput.value;
+                const priceInput = quantityInput.parentElement.nextElementSibling.firstElementChild;
+                const priceSelect = quantityInput.parentElement.previousElementSibling.firstElementChild;
+                const price = priceSelect.value;
+
+                if (price) {
+                    priceInput.value = `Rp ${(price * quantity).toLocaleString()}`;
+                }
+            }
+
+            function submitPayment() {
+                const tableRows = document.querySelectorAll('table tbody tr');
+                const summaryBody = document.getElementById('summaryTableBody');
+                const totalPriceElement = document.getElementById('totalPrice');
+                let totalPrice = 0;
+
+                summaryBody.innerHTML = '';
+
+                tableRows.forEach(row => {
+                    const item = row.querySelector('select').options[row.querySelector('select').selectedIndex].text;
+                    const quantity = row.querySelector('input[type="number"]').value;
+                    const price = row.querySelector('input[readonly]').value.replace('Rp ', '').replace(/\./g, '');
+
+                    if (item && quantity && price) {
+                        const rowPrice = parseInt(price);
+                        totalPrice += rowPrice;
+
+                        const newRow = `<tr>
+                            <td>${item}</td>
+                            <td>${quantity}</td>
+                            <td>Rp ${rowPrice.toLocaleString()}</td>
+                        </tr>`;
+                        summaryBody.insertAdjacentHTML('beforeend', newRow);
+                    }
+                });
+
+                totalPriceElement.textContent = `Rp ${totalPrice.toLocaleString()}`;
+                document.getElementById('paymentSummary').style.display = 'block';
+                const output = document.getElementById('output');
+                output.innerHTML = `<h3>Terima kasih atas pesanan Anda!</h3>
+                                    <p>Silakan cek rincian pembayaran Anda di bawah ini.</p>`;
+            }
+        </script>
+
+    </div>
+    <!-- End of Content Wrapper -->
+
+</div>
+    <!-- End of Page Wrapper -->
+
+    <!-- Scroll to Top Button-->
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- Bootstrap core JavaScript-->
+    <script src="vendor/jquery/jquery.min.js"></script>
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Core plugin JavaScript-->
+    <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+
+    <!-- Custom scripts for all pages-->
+    <script src="js/sb-admin-2.min.js"></script>
+
+    <!-- Page level plugins -->
+    <script src="vendor/datatables/jquery.dataTables.min.js"></script>
+    <script src="vendor/dataTables/dataTables.bootstrap4.min.js"></script>
+
+    <!-- Page level custom scripts -->
+    <script src="js/demo/datatables-demo.js"></script>
+
+</body>
+</html>
